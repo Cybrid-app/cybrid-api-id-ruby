@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **name** | **String** | Name for the application. | [optional] |
-| **ip_allowlist** | **Array&lt;String&gt;** | List of public IPv4 addresses or CIDR ranges to allowlist for API access. Provide [] to clear the allowlist; omit to leave unchanged. A production key holding a fund-moving scope (trades, transfers, plans or executions) must keep a non-empty allowlist. | [optional] |
+| **ip_allowlist** | **Array&lt;String&gt;** | List of public IPv4 addresses or CIDR ranges to allowlist for API access. Omit to leave unchanged. An organization or bank key must keep at least one entry. | [optional] |
 
 ## Example
 
