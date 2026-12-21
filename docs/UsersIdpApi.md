@@ -17,7 +17,7 @@ All URIs are relative to *https://id.sandbox.cybrid.app*
 
 Create user
 
-Creates a user.  Required scope: **users:execute**
+Creates a user.  Superseded by `POST /api/invitations`: where invitations are enabled for the organization, answers 501.  Required scope: **users:execute**
 
 ### Examples
 
@@ -252,7 +252,9 @@ api_instance = CybridApiId::UsersIdpApi.new
 opts = {
   page: 56, # Integer | The page index to retrieve.
   per_page: 56, # Integer | The number of entities per page to return.
-  guid: 'guid_example' # String | Comma separated guids to list users for.
+  guid: 'guid_example', # String | Comma separated guids to list users for.
+  customer_guid: 'customer_guid_example', # String | Comma separated customer guids; lists the users with access to any of them.
+  bank_guid: 'bank_guid_example' # String | Comma separated bank guids; lists the users with access to a customer of any of them.
 }
 
 begin
@@ -289,6 +291,8 @@ end
 | **page** | **Integer** | The page index to retrieve. | [optional] |
 | **per_page** | **Integer** | The number of entities per page to return. | [optional] |
 | **guid** | **String** | Comma separated guids to list users for. | [optional] |
+| **customer_guid** | **String** | Comma separated customer guids; lists the users with access to any of them. | [optional] |
+| **bank_guid** | **String** | Comma separated bank guids; lists the users with access to a customer of any of them. | [optional] |
 
 ### Return type
 
